@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Activities</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Log Your Daily Activities</h1>
+        <p class="text-center">What do you spend your time on? (e.g., Social Media, TV, Commute)</p>
+        
+        <form action="/submit_activities" method="POST" class="mt-4">
+            <input type="hidden" name="user_id" value="{{ user_id }}">
+            
+            <div id="activities-container">
+                <div class="row mb-3 activity-row">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" name="activity" placeholder="Activity (e.g., Social Media)" required>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="number" step="0.1" class="form-control" name="hours" placeholder="Hours/day" required>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-danger remove-activity" style="display: none;">Remove</button>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="button" id="add-activity" class="btn btn-secondary mb-3">Add Another Activity</button>
+            <button type="submit" class="btn btn-primary">Get Suggestions</button>
+        </form>
+    </div>
+    
+    <script>
+        document.getElementById('add-activity').addEventListener('click', function() {
+            const container = document.getElementById('activities-container');
+            const newRow = document.querySelector('.activity-row').cloneNode(true);
+            newRow.querySelector('input[name="activity"]').value = '';
+            newRow.querySelector('input[name="hours"]').value = '';
+            newRow.querySelector('.remove-activity').style.display = 'block';
+            container.appendChild(newRow);
+        });
+        
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-activity')) {
+                e.target.closest('.activity-row').remove();
+            }
+        });
+    </script>
+</body>
+</html>
